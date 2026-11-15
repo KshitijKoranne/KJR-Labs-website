@@ -36,7 +36,7 @@ export default function Footer() {
           <p className="opacity-70">{brand.descriptor}</p>
           <p className="mt-4 opacity-80">Vadodara, Gujarat, India</p>
           <a className="u block w-fit" href={`mailto:${contact.email.value}`}>{contact.email.value}</a>
-          <a className="u block w-fit" href={`https://wa.me/${contact.whatsapp.number}`} target="_blank" rel="noopener">WhatsApp us</a>
+          <a className="u block w-fit" href={`https://wa.me/${contact.whatsapp.number}`} target="_blank" rel="noopener">WhatsApp {contact.whatsapp.display}</a>
         </div>
         <nav aria-label="Footer">
           <ul className="space-y-1.5">
