@@ -52,6 +52,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="mono mt-16 text-xs opacity-60">© {new Date().getFullYear()} KJR Labs. All rights reserved.</p>
+      <p className="mono mt-1.5 text-xs opacity-60">Govt. of India registered MSME (Udyam): {brand.udyam}</p>
     </footer>
   );
 }

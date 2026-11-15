@@ -11,6 +11,7 @@ export const brand = {
   taglines: ["Ideas in. Software out.", "Small studio. Serious software.", "Built in a lab. Shipped to the world."],
   url: "https://www.kjrlabs.in",
   since: { year: 2025 },
+  udyam: "UDYAM-GJ-24-0233344",
 };
 
 export const contact = {

@@ -39,6 +39,7 @@ const ld = {
   url: brand.url,
   image: `${brand.url}/opengraph-image`,
   areaServed: "Worldwide",
+  identifier: { "@type": "PropertyValue", propertyID: "Udyam Registration Number", value: brand.udyam },
   email: contact.email.value,
   telephone: contact.phone.tel,
   address: { "@type": "PostalAddress", addressLocality: "Vadodara", addressRegion: "Gujarat", addressCountry: "IN" },
