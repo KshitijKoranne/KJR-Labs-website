@@ -77,13 +77,14 @@ export type Project = {
   metrics: { label: string; value: string }[];
   next?: string;
   liveUrl?: string;
-  appStore?: { href: string; label: string };
+  store?: { href: string; label: string };
+  seoTitle: string;
   repoUrl?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "tilde", name: "Tilde", tagline: "All the sites you read, in one calm place. A free RSS reader for the web, Mac and iPhone.",
+    slug: "tilde", seoTitle: "Tilde, a free RSS reader for web, Mac and iPhone", name: "Tilde", tagline: "All the sites you read, in one calm place. A free RSS reader for the web, Mac and iPhone.",
     platforms: ["WEB", "MAC", "IPHONE"], stack: ["TypeScript", "Vite", "Tauri"], status: "SHIPPED", year: 2026, color: "#DCE8DF",
     url: "tilde.kjrlabs.in", shots: { d: "d1", p: ["p1"], bar: "#F2F2F2" },
     problem: "Most feed readers want an account, show ads or keep refilling the list to keep you scrolling.",
@@ -92,10 +93,10 @@ export const projects: Project[] = [
     metrics: [{ label: "Accounts needed", value: "0" }, { label: "Web, Mac and iPhone", value: "3" }, { label: "Trackers", value: "0" }],
     next: "Reading lists you can share as a simple link.",
     liveUrl: "https://tilde.kjrlabs.in",
-    appStore: { href: "https://apps.apple.com/app/id6815928041", label: "App Store (Mac & iPhone)" },
+    store: { href: "https://apps.apple.com/app/id6815928041", label: "App Store (Mac & iPhone)" },
   },
   {
-    slug: "spotlit", name: "Spotlit", tagline: "A soft halo around your Mac's pointer, so people can follow it in calls, recordings and demos.",
+    slug: "spotlit", seoTitle: "Spotlit, a pointer highlighter for Mac", name: "Spotlit", tagline: "A soft halo around your Mac's pointer, so people can follow it in calls, recordings and demos.",
     platforms: ["MAC"], stack: ["Swift", "SwiftUI", "AppKit", "StoreKit"], status: "SHIPPED", year: 2026, color: "#F6E7A6",
     shots: { d: "d1" },
     problem: "On calls, screen recordings and live demos, people lose the mouse pointer and miss what you are showing.",
@@ -103,10 +104,10 @@ export const projects: Project[] = [
     outcome: "Live on the Mac App Store. Free to download, with a one-time PRO unlock and no subscription.",
     metrics: [{ label: "Data collected", value: "None" }, { label: "PRO, one time", value: "$3.99" }, { label: "Works on", value: "macOS 13+" }],
     liveUrl: "https://spotlit.kjrlabs.in",
-    appStore: { href: "https://apps.apple.com/app/spotlit-pointer-highlighter/id6819035580", label: "Mac App Store" },
+    store: { href: "https://apps.apple.com/app/spotlit-pointer-highlighter/id6819035580", label: "Mac App Store" },
   },
   {
-    slug: "picture-line", name: "Picture-Line", tagline: "Photos of the people you love, clipped to a string across your Mac desktop.",
+    slug: "picture-line", seoTitle: "Picture-Line, family photos on your Mac desktop", name: "Picture-Line", tagline: "Photos of the people you love, clipped to a string across your Mac desktop.",
     platforms: ["MAC"], stack: ["Swift", "SwiftUI", "AppKit", "StoreKit"], status: "SHIPPED", year: 2026, color: "#FFD9C7",
     shots: { d: "d1" },
     problem: "Most of us keep thousands of photos and look at almost none of them. The people we miss stay buried in a library.",
@@ -114,10 +115,21 @@ export const projects: Project[] = [
     outcome: "Live for macOS 14 and later, on the Mac App Store or as a direct download. Free for five photos, with a one-time unlock.",
     metrics: [{ label: "Photos free", value: "5" }, { label: "Processor use when still", value: "0%" }, { label: "Accounts or uploads", value: "0" }],
     liveUrl: "https://picture-line.kjrlabs.in",
-    appStore: { href: "https://apps.apple.com/app/picture-line-photo-string/id6821508933", label: "Mac App Store" },
+    store: { href: "https://apps.apple.com/app/picture-line-photo-string/id6821508933", label: "Mac App Store" },
   },
   {
-    slug: "wisp", name: "Wisp", tagline: "Wallpapers made for your screens. Pick a look, download it in the right size.",
+    slug: "yt-snap", seoTitle: "YT Snap, a free YouTube thumbnail downloader", name: "YT Snap", tagline: "Paste a YouTube link and download its thumbnails in every size.",
+    platforms: ["WEB", "CHROME"], stack: ["Next.js", "PWA"], status: "SHIPPED", year: 2025, color: "#C9D0F5",
+    url: "yt-snap.kjrlabs.in", shots: { d: "d1", p: ["p1"], bar: "#FBFBFC" },
+    problem: "Getting a clean copy of a YouTube thumbnail usually means digging through page code or using a site full of ads.",
+    approach: "Paste a link and YT Snap shows every thumbnail YouTube keeps for that video, up to 1280 × 720, along with the video details. Save one, or all of them in a ZIP. A Chrome extension does the same from the video page.",
+    outcome: "Live on the web and as a Chrome extension. Free, with no sign-up.",
+    metrics: [{ label: "Thumbnail sizes", value: "5" }, { label: "Download all as", value: "ZIP" }, { label: "Sign-up", value: "None" }],
+    liveUrl: "https://yt-snap.kjrlabs.in",
+    store: { href: "https://chromewebstore.google.com/detail/dgkjmjkiobomdkcohebpjhlpobkigcck", label: "Chrome Web Store" },
+  },
+  {
+    slug: "wisp", seoTitle: "Wisp, a free wallpaper maker for desktop and phone", name: "Wisp", tagline: "Wallpapers made for your screens. Pick a look, download it in the right size.",
     platforms: ["PWA"], stack: ["Canvas", "PWA"], status: "SHIPPED", year: 2026, color: "#D9D3EC",
     url: "wisp.kjrlabs.in", shots: { d: "d1", p: ["p1"], lock: true },
     problem: "Good wallpapers are hard to find in the exact size your screen needs.",
@@ -130,7 +142,7 @@ export const projects: Project[] = [
 ];
 
 export const stats = [
-  { value: 4, suffix: "", label: "products shipped" }, // ponytail: bump as apps ship
+  { value: 5, suffix: "", label: "products shipped" }, // ponytail: bump as apps ship
   { value: 100, suffix: "%", label: "code ownership handed to clients" },
   { value: 14, suffix: "+", label: "years in quality assurance, so we test everything" },
 ];

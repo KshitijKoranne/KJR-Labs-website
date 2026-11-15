@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug)!;
   const img = [{ url: "/opengraph-image", width: 1200, height: 630, alt: "KJR Labs" }];
-  return { title: `${p.name} case study`, description: p.tagline, alternates: { canonical: `/work/${p.slug}/` }, openGraph: { title: `${p.name} case study | KJR Labs`, description: p.tagline, url: `/work/${p.slug}/`, type: "article", images: img }, twitter: { card: "summary_large_image", title: `${p.name} case study | KJR Labs`, description: p.tagline, images: ["/opengraph-image"] } };
+  return { title: p.seoTitle, description: p.tagline, alternates: { canonical: `/work/${p.slug}/` }, openGraph: { title: `${p.seoTitle} | KJR Labs`, description: p.tagline, url: `/work/${p.slug}/`, type: "article", images: img }, twitter: { card: "summary_large_image", title: `${p.seoTitle} | KJR Labs`, description: p.tagline, images: ["/opengraph-image"] } };
 }
 
 export default async function Case({ params }: Props) {
@@ -33,7 +33,7 @@ export default async function Case({ params }: Props) {
         <p className="mt-4 max-w-[40ch] text-xl md:text-2xl">{p.tagline}</p>
         <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
           {p.liveUrl && <a className="u" href={p.liveUrl} target="_blank" rel="noopener">Open live ↗</a>}
-          {p.appStore && <a className="u" href={p.appStore.href} target="_blank" rel="noopener">{p.appStore.label} ↗</a>}
+          {p.store && <a className="u" href={p.store.href} target="_blank" rel="noopener">{p.store.label} ↗</a>}
           {p.repoUrl && <a className="u" href={p.repoUrl} target="_blank" rel="noopener">Source ↗</a>}
         </div>
         <div className="mt-12 aspect-[16/9] overflow-hidden rounded-2xl shadow-[0_0_0_1.5px_var(--color-ink)]" style={{ viewTransitionName: `media-${p.slug}` }}><Showcase p={p} /></div>

@@ -59,6 +59,11 @@
       "source": "/work/uuidwalls/",
       "destination": "/#work",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

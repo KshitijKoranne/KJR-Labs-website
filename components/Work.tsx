@@ -42,7 +42,7 @@ export default function Work() {
             <div className="mono mt-4 flex gap-5 text-sm">
               <a href={`/work/${lead.slug}/`} className="u">Case study ↗</a>
               {lead.liveUrl && <a href={lead.liveUrl} target="_blank" rel="noopener" className="u">Open {lead.name} ↗</a>}
-              {lead.appStore && <a href={lead.appStore.href} target="_blank" rel="noopener" className="u">{lead.appStore.label} ↗</a>}
+              {lead.store && <a href={lead.store.href} target="_blank" rel="noopener" className="u">{lead.store.label} ↗</a>}
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function Work() {
                   <div className="mono flex flex-wrap gap-x-5 gap-y-2 text-sm">
                     <a href={`/work/${p.slug}/`} className="u">Case study ↗</a>
                     {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener" className="u">Open live ↗</a>}
-                    {p.appStore && <a href={p.appStore.href} target="_blank" rel="noopener" className="u">{p.appStore.label} ↗</a>}
+                    {p.store && <a href={p.store.href} target="_blank" rel="noopener" className="u">{p.store.label} ↗</a>}
                   </div>
                 </div>
               </li>
