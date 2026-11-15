@@ -53,7 +53,7 @@ export default function Quality() {
 
       <div className="mt-16 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
         <div className="max-w-[58ch] space-y-4 text-lg leading-relaxed">
-          <p>Before KJR Labs, Kshitij spent 14+ years in pharmaceutical quality assurance, where &ldquo;it seems to work&rdquo; is never enough. That habit comes into every project: clear requirements, real tests and a record of every change. Your app does not need to pass an audit. It just gets built as if it might.</p>
+          <p>Kshitij has 14+ years in quality assurance, where &ldquo;it seems to work&rdquo; is never enough. That habit comes into every project: clear requirements, real tests and a record of every change. Your app does not need to pass an audit. It just gets built as if it might.</p>
           <p className="text-base opacity-85">
             Work in healthcare, finance or another regulated field?{" "}
             <a href="#contact" className="u font-medium" onClick={() => dispatchEvent(new CustomEvent("prefill", { detail: { type: "Regulated / Compliant Software" } }))}>We build compliance-ready software too ↗</a>

@@ -10,7 +10,7 @@ export const brand = {
   tagline: "We build software that actually ships.",
   taglines: ["Ideas in. Software out.", "Small studio. Serious software.", "Built in a lab. Shipped to the world."],
   url: "https://www.kjrlabs.in",
-  since: { year: 2025 },
+  since: { year: 2026 },
   udyam: "UDYAM-GJ-24-0233344",
 };
 
@@ -38,7 +38,7 @@ export const people = [
     name: "Kshitij Koranne",
     first: "Kshitij",
     role: "Founder & CEO",
-    bio: "Kshitij designs and builds web and mobile apps, from the first sketch to the App Store listing. He also happens to be a quality professional with 14+ years in pharmaceutical QA, which is why his projects come with written requirements, real tests and no surprises at launch. He started KJR Labs to build the kind of software he wished existed: simple, fast and correct.",
+    bio: "Kshitij designs and builds web and mobile apps, from the first sketch to the App Store listing. He also has 14+ years in quality assurance, which is why his projects come with written requirements, real tests and no surprises at launch. He started KJR Labs to build the kind of software he wished existed: simple, fast and correct.",
     facts: ["Designs it, then codes it", "Ships on weekends", "14 years in quality assurance"],
     note: "yes, he actually tests everything",
   },
@@ -182,7 +182,7 @@ export const testimonials = [
 ];
 
 export const faqs = [
-  { q: "Do you work with clients outside India?", a: "Yes. We work with clients in India, the US, the UK, the EU and the Middle East. We plan calls inside the working hours we share." },
+  { q: "Do you work with clients outside India?", a: "Yes. We work with clients anywhere. We plan calls inside the working hours we share." },
   { q: "How much does a project cost?", a: "Every project is scoped individually. After the scope call you get a clear fixed quote. We discuss budgets in USD or INR." },
   { q: "I'm not technical. Can I still work with you?", a: "Yes. Most of our clients are not. We explain everything in plain words, show you working screens every week and never ask you to read code." },
   { q: "Who owns the code?", a: "You do. The code, the repositories, the hosting accounts and the domain are yours from day one." },
@@ -204,7 +204,6 @@ export const clientCities = [
   { name: "Singapore", tz: "Asia/Singapore", lat: 1.35, lon: 103.8 },
 ];
 export const home = { name: "Vadodara", lat: 22.3, lon: 73.2 };
-export const clientRegions = { text: "India, United States, United Kingdom, European Union, Middle East", placeholder: true };
 
 // Toolbox tiles. `logo` keys into content/logos.ts; "ai" draws its own mark.
 export const stack = [

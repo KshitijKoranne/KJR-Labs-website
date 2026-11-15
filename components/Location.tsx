@@ -27,10 +27,10 @@ export default function Location() {
           </p>
           <p className="mt-2 text-lg">{now && fmtTime(now, zone) !== fmtTime(now, contact.tz) ? `And ${fmtTime(now, zone)} where you are.` : " "}</p>
           <p className="mono mt-8 text-sm leading-relaxed opacity-80">{contact.hours.map((h) => `${h.days}: ${h.time}`).join(" · ")}</p>
-          <p className="mt-4 max-w-[42ch] leading-relaxed">We work with clients across time zones and plan calls inside the hours we share.</p>
+          <p className="mt-4 max-w-[42ch] leading-relaxed">We can work across time zones and plan calls inside the hours we share.</p>
         </div>
 
-        <svg ref={mapRef} viewBox={`${VB.x} 0 ${VB.w} ${MAP.h}`} className={`w-full ${seen ? "is-in" : ""}`} role="img" aria-label="World map with arcs from Vadodara to London, Berlin, Dubai, Singapore and New York">
+        <svg ref={mapRef} viewBox={`${VB.x} 0 ${VB.w} ${MAP.h}`} className={`w-full ${seen ? "is-in" : ""}`} role="img" aria-label="World map with the local time in Vadodara, London, Berlin, Dubai, Singapore and New York">
           <path d={dots} stroke="#121212" strokeOpacity=".22" strokeWidth="4.2" strokeLinecap="round" />
           {clientCities.map((c, i) => {
             const [x, y] = xy(c.lat, c.lon);

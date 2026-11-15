@@ -7,7 +7,7 @@ export default function Since() {
   const big = useRef<HTMLDivElement>(null);
   const seen = useInView(big);
   return (
-    <section data-bg="#D9D3EC" className="px-5 py-24 md:px-10 md:py-32" aria-label="Since 2025">
+    <section data-bg="#D9D3EC" className="px-5 py-24 md:px-10 md:py-32" aria-label={`Since ${brand.since.year}`}>
       <div ref={big} className={`text-center ${seen ? "is-in" : ""}`}>
         <p className="display flex items-center justify-center gap-[4vw] text-[clamp(7rem,30vw,30rem)] font-extrabold leading-none" aria-label="Zero to one">
           <span aria-hidden>0</span>
