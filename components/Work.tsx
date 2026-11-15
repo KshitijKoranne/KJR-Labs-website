@@ -29,7 +29,7 @@ export default function Work() {
             <h2 id="work-title" className="contents">
               <span className="display relative z-10 whitespace-nowrap text-[clamp(2.6rem,7.4vw,8rem)] font-extrabold" style={{ transform: "translateX(calc(var(--p, 0) * -70vw))", opacity: "clamp(0, 1 - var(--p, 0) * 2.4, 1)" } as CSS}>Things we&apos;ve</span>
               <span className="relative z-20 w-[clamp(150px,15vw,240px)] [--tx:0vw] [--ty:-8vh] max-md:order-first md:[--tx:25vw] md:[--ty:5vh]" style={{ transform: "translate(calc(var(--q) * var(--tx)), calc(var(--q) * var(--ty))) scale(calc(1 + var(--q) * .25))" } as CSS}>
-                <Phone slug={lead.slug} shot={lead.shots.p[0]} bar={lead.shots.bar} />
+                <Phone slug={lead.slug} shot={lead.shots.p![0]} bar={lead.shots.bar} />
               </span>
               <span className="display relative z-10 whitespace-nowrap text-[clamp(2.6rem,7.4vw,8rem)] font-extrabold" style={{ transform: "translateX(calc(var(--p, 0) * 70vw))", opacity: "clamp(0, 1 - var(--p, 0) * 2.4, 1)" } as CSS}>shipped.</span>
             </h2>
@@ -42,6 +42,7 @@ export default function Work() {
             <div className="mono mt-4 flex gap-5 text-sm">
               <a href={`/work/${lead.slug}/`} className="u">Case study ↗</a>
               {lead.liveUrl && <a href={lead.liveUrl} target="_blank" rel="noopener" className="u">Open {lead.name} ↗</a>}
+              {lead.appStore && <a href={lead.appStore.href} target="_blank" rel="noopener" className="u">{lead.appStore.label} ↗</a>}
             </div>
           </div>
         </div>
@@ -59,9 +60,10 @@ export default function Work() {
                   <p className="mono text-xs">{p.platforms.join(" · ")} · {p.stack[0].toUpperCase()} · <span className="text-signal">{p.status}</span></p>
                   <h3 className="display text-[clamp(2.6rem,5.5vw,6rem)] font-extrabold leading-[.9]" style={{ viewTransitionName: `title-${p.slug}` }}>{p.name}</h3>
                   <p className="max-w-[40ch] text-lg">{p.tagline}</p>
-                  <div className="mono flex gap-5 text-sm">
+                  <div className="mono flex flex-wrap gap-x-5 gap-y-2 text-sm">
                     <a href={`/work/${p.slug}/`} className="u">Case study ↗</a>
                     {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener" className="u">Open live ↗</a>}
+                    {p.appStore && <a href={p.appStore.href} target="_blank" rel="noopener" className="u">{p.appStore.label} ↗</a>}
                   </div>
                 </div>
               </li>

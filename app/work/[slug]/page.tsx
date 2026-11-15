@@ -31,8 +31,9 @@ export default async function Case({ params }: Props) {
         <p className="mono text-xs">{p.platforms.join(" · ")} · {p.stack.join(" · ").toUpperCase()} · {p.status} · {p.year}</p>
         <h1 className="display mt-6 text-[clamp(3.4rem,13vw,13rem)] font-extrabold" style={{ viewTransitionName: `title-${p.slug}` }}>{p.name}</h1>
         <p className="mt-4 max-w-[40ch] text-xl md:text-2xl">{p.tagline}</p>
-        <div className="mt-6 flex gap-5 text-sm font-semibold">
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
           {p.liveUrl && <a className="u" href={p.liveUrl} target="_blank" rel="noopener">Open live ↗</a>}
+          {p.appStore && <a className="u" href={p.appStore.href} target="_blank" rel="noopener">{p.appStore.label} ↗</a>}
           {p.repoUrl && <a className="u" href={p.repoUrl} target="_blank" rel="noopener">Source ↗</a>}
         </div>
         <div className="mt-12 aspect-[16/9] overflow-hidden rounded-2xl shadow-[0_0_0_1.5px_var(--color-ink)]" style={{ viewTransitionName: `media-${p.slug}` }}><Showcase p={p} /></div>
@@ -67,10 +68,12 @@ export default async function Case({ params }: Props) {
           </div>
         </section>
 
-        <section className="grid gap-6 md:grid-cols-[14rem_1fr]">
-          <h2 className="mono text-sm">04 · What comes next</h2>
-          <p className="max-w-[56ch] text-lg leading-relaxed">{p.next}</p>
-        </section>
+        {p.next && (
+          <section className="grid gap-6 md:grid-cols-[14rem_1fr]">
+            <h2 className="mono text-sm">04 · What comes next</h2>
+            <p className="max-w-[56ch] text-lg leading-relaxed">{p.next}</p>
+          </section>
+        )}
       </div>
 
       <NextTeaser slug={next.slug} name={next.name} color={next.color} />

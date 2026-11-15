@@ -119,7 +119,7 @@ html.booted .preloader { display: none; }
 
 /* Horizontal pinned sections: vertical on touch-sized screens and reduced motion */
 .hscroll { height: calc(var(--n) * 90vh); }
-.hscroll-track { transform: translateX(calc(var(--p, 0) * (-100% + 100vw))); will-change: transform; }
+.hscroll-track { transform: translateX(calc(min(1, var(--p, 0) * var(--k, 1)) * (-100% + 100vw))); will-change: transform; }
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .hscroll { height: auto; }
   .hscroll-sticky { position: static !important; height: auto !important; overflow: visible !important; }

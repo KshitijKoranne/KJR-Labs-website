@@ -10,7 +10,7 @@ export const brand = {
   tagline: "We build software that actually ships.",
   taglines: ["Ideas in. Software out.", "Small studio. Serious software.", "Built in a lab. Shipped to the world."],
   url: "https://www.kjrlabs.in",
-  since: { year: 2026 },
+  since: { year: 2025 },
   udyam: "UDYAM-GJ-24-0233344",
 };
 
@@ -59,7 +59,7 @@ export const services: Service[] = [
 export type Status = "SHIPPED" | "IN REVIEW" | "IN THE PIPELINE";
 // Real screenshots live in /public/work/<slug>/. d* = desktop, p* = phone.
 // bar: status-bar colour for phone captures taken without one.
-export type Shots = { d?: string; p: string[]; bar?: string; dark?: boolean; lock?: boolean };
+export type Shots = { d?: string; p?: string[]; bar?: string; dark?: boolean; lock?: boolean };
 export type Project = {
   slug: string;
   name: string;
@@ -75,49 +75,62 @@ export type Project = {
   approach: string;
   outcome: string;
   metrics: { label: string; value: string }[];
-  next: string;
+  next?: string;
   liveUrl?: string;
+  appStore?: { href: string; label: string };
   repoUrl?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "tilde", name: "Tilde", tagline: "All the sites you read, in one calm place. A free RSS reader for the web and Mac.",
-    platforms: ["WEB", "MAC"], stack: ["TypeScript", "Vite", "Tauri"], status: "SHIPPED", year: 2026, color: "#DCE8DF",
+    slug: "tilde", name: "Tilde", tagline: "All the sites you read, in one calm place. A free RSS reader for the web, Mac and iPhone.",
+    platforms: ["WEB", "MAC", "IPHONE"], stack: ["TypeScript", "Vite", "Tauri"], status: "SHIPPED", year: 2026, color: "#DCE8DF",
     url: "tilde.kjrlabs.in", shots: { d: "d1", p: ["p1"], bar: "#F2F2F2" },
     problem: "Most feed readers want an account, show ads or keep refilling the list to keep you scrolling.",
-    approach: "A reader that shows only what is new from the sites you pick. No account, no algorithm, and everything stays on your own device. The Mac app is a small native wrapper that fetches feeds directly.",
-    outcome: "Live on the web and as a free Mac app. The unread count only goes down.",
-    metrics: [{ label: "Accounts needed", value: "0" }, { label: "Mac app download", value: "4.4 MB" }, { label: "Trackers", value: "0" }],
+    approach: "A reader that shows only what is new from the sites you pick. No account, no algorithm, and everything stays on your own device. The Mac app fetches every source directly and reads with the network off. The iPhone app shows one pane at a time.",
+    outcome: "Live on the web, and free on the App Store for Mac and iPhone. The unread count only goes down.",
+    metrics: [{ label: "Accounts needed", value: "0" }, { label: "Web, Mac and iPhone", value: "3" }, { label: "Trackers", value: "0" }],
     next: "Reading lists you can share as a simple link.",
     liveUrl: "https://tilde.kjrlabs.in",
+    appStore: { href: "https://apps.apple.com/app/id6815928041", label: "App Store (Mac & iPhone)" },
+  },
+  {
+    slug: "spotlit", name: "Spotlit", tagline: "A soft halo around your Mac's pointer, so people can follow it in calls, recordings and demos.",
+    platforms: ["MAC"], stack: ["Swift", "SwiftUI", "AppKit", "StoreKit"], status: "SHIPPED", year: 2026, color: "#F6E7A6",
+    shots: { d: "d1" },
+    problem: "On calls, screen recordings and live demos, people lose the mouse pointer and miss what you are showing.",
+    approach: "A small menu bar app that puts a halo under the pointer, marks every click with a ripple and swells when you shake the mouse. PRO adds Focus Dim, a magnifier, on-screen keystrokes and presets that switch on by themselves in the apps you pick. It collects no data and works offline.",
+    outcome: "Live on the Mac App Store. Free to download, with a one-time PRO unlock and no subscription.",
+    metrics: [{ label: "Data collected", value: "None" }, { label: "PRO, one time", value: "$3.99" }, { label: "Works on", value: "macOS 13+" }],
+    liveUrl: "https://spotlit.kjrlabs.in",
+    appStore: { href: "https://apps.apple.com/app/spotlit-pointer-highlighter/id6819035580", label: "Mac App Store" },
+  },
+  {
+    slug: "picture-line", name: "Picture-Line", tagline: "Photos of the people you love, clipped to a string across your Mac desktop.",
+    platforms: ["MAC"], stack: ["Swift", "SwiftUI", "AppKit", "StoreKit"], status: "SHIPPED", year: 2026, color: "#FFD9C7",
+    shots: { d: "d1" },
+    problem: "Most of us keep thousands of photos and look at almost none of them. The people we miss stay buried in a library.",
+    approach: "A string hangs behind your windows. Drag a photo onto it and it clips in place. The string sways when the pointer passes, the back of each photo holds a handwritten note, and fairy lights come on in the evening. On Diwali, Holi and Christmas the string dresses up.",
+    outcome: "Live for macOS 14 and later, on the Mac App Store or as a direct download. Free for five photos, with a one-time unlock.",
+    metrics: [{ label: "Photos free", value: "5" }, { label: "Processor use when still", value: "0%" }, { label: "Accounts or uploads", value: "0" }],
+    liveUrl: "https://picture-line.kjrlabs.in",
+    appStore: { href: "https://apps.apple.com/app/picture-line-photo-string/id6821508933", label: "Mac App Store" },
   },
   {
     slug: "wisp", name: "Wisp", tagline: "Wallpapers made for your screens. Pick a look, download it in the right size.",
     platforms: ["PWA"], stack: ["Canvas", "PWA"], status: "SHIPPED", year: 2026, color: "#D9D3EC",
-    url: "wisp.aztools.in", shots: { d: "d1", p: ["p1"], lock: true },
+    url: "wisp.kjrlabs.in", shots: { d: "d1", p: ["p1"], lock: true },
     problem: "Good wallpapers are hard to find in the exact size your screen needs.",
     approach: "Eight generated styles and a set of palettes. Type any word and the same wallpaper comes back every time, sized for 4K desktops, iPhone and Android.",
     outcome: "Live as an installable web app. No account, no clutter.",
     metrics: [{ label: "Styles", value: "8" }, { label: "Sizes", value: "3" }, { label: "Sign-up", value: "None" }],
     next: "A daily wallpaper that changes on its own.",
-    liveUrl: "https://wisp.aztools.in",
-  },
-  {
-    slug: "uuidwalls", name: "UUIDWalls", tagline: "Your device has a face. Every device ID becomes its own wallpaper.",
-    platforms: ["WEB"], stack: ["Canvas", "Next.js"], status: "SHIPPED", year: 2026, color: "#C9D0F5",
-    url: "uuidwalls.vercel.app", shots: { d: "d1", p: ["p1"], bar: "#141A10", dark: true },
-    problem: "Every device carries a unique ID that nobody ever sees.",
-    approach: "The ID is the seed. The same input always draws the same wallpaper, in six styles from flow fields to mosaics.",
-    outcome: "Live on the web, with a paid option for 2K and 4K downloads.",
-    metrics: [{ label: "Styles", value: "6" }, { label: "Same ID, same wall", value: "Always" }],
-    next: "Matching lock and home screen pairs.",
-    liveUrl: "https://uuidwalls.vercel.app",
+    liveUrl: "https://wisp.kjrlabs.in",
   },
 ];
 
 export const stats = [
-  { value: 3, suffix: "", label: "products shipped" }, // ponytail: bump as apps ship
+  { value: 4, suffix: "", label: "products shipped" }, // ponytail: bump as apps ship
   { value: 100, suffix: "%", label: "code ownership handed to clients" },
   { value: 14, suffix: "+", label: "years in quality assurance, so we test everything" },
 ];
@@ -193,7 +206,7 @@ export const faqs = [
 ];
 
 export const ticker = {
-  lastShipped: { text: "Tilde v1.2 for web and Mac" },
+  lastShipped: { text: "Picture-Line 1.1 for Mac" },
 };
 
 export const clientCities = [

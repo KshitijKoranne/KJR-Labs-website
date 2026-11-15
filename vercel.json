@@ -49,6 +49,11 @@
       "source": "/thank-you/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/work/uuidwalls/:path*",
+      "destination": "/#work",
+      "permanent": true
     }
   ],
   "headers": [

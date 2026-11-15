@@ -12,15 +12,15 @@ export default function Process() {
   useScrollProgress(ref, undefined, true);
 
   return (
-    <section ref={ref} data-bg="#E4E7F6" className="hscroll relative" style={{ "--n": n + 1 } as CSS} aria-labelledby="process-title">
+    <section ref={ref} data-bg="#E4E7F6" className="hscroll relative" style={{ "--n": n + 1, "--k": 1.15 } as CSS} aria-labelledby="process-title">
       <div className="hscroll-sticky sticky top-0 h-svh overflow-hidden">
-        <ol className="hscroll-track flex h-full" style={{ width: `${n * 80 + 50}vw` }}>
+        <ol className="hscroll-track flex h-full" style={{ width: `${(n - 1) * 80 + 150}vw` }}>
           <li className="flex h-full w-[50vw] shrink-0 flex-col justify-center px-5 py-20 md:px-10">
             <p className="eyebrow mb-6">Process</p>
             <h2 id="process-title" className="display text-[clamp(2.6rem,6vw,6rem)] font-extrabold">What working with us <span className="serif font-normal">looks</span> like.</h2>
           </li>
           {process.map((s, i) => (
-            <li key={s.title} className="relative flex h-full w-[80vw] shrink-0 flex-col justify-end gap-6 px-5 py-20 md:px-12" style={{ background: s.color }}>
+            <li key={s.title} className={`relative flex h-full ${i === n - 1 ? "w-screen" : "w-[80vw]"} shrink-0 flex-col justify-end gap-6 px-5 py-20 md:px-12`} style={{ background: s.color }}>
               <span aria-hidden className="display pointer-events-none absolute -top-[.08em] left-3 text-[clamp(8rem,34vw,34rem)] font-extrabold leading-none opacity-90 max-md:sticky max-md:top-16 max-md:text-8xl" style={{ transform: `translateX(calc((var(--p, 0) - ${(i + 1) / n}) * -18vw))` }}>
                 {String(i + 1).padStart(2, "0")}
               </span>

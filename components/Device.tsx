@@ -56,7 +56,7 @@ export function Browser({ slug, shot, url, className = "", style }: { slug: stri
         {url && <span className="mx-auto flex items-center gap-1.5 rounded-md bg-black/[.06] px-3 py-[3px] text-[10px] text-black/60"><svg viewBox="0 0 10 12" className="h-2" fill="currentColor"><path d="M2 5V3.5a3 3 0 0 1 6 0V5h.5A1.5 1.5 0 0 1 10 6.5v4A1.5 1.5 0 0 1 8.5 12h-7A1.5 1.5 0 0 1 0 10.5v-4A1.5 1.5 0 0 1 1.5 5H2Zm1.5 0h3V3.5a1.5 1.5 0 0 0-3 0V5Z" /></svg>{url}</span>}
         {url && <i className="w-[33px]" />}
       </div>
-      <img src={src(slug, shot)} alt="" width={1800} height={1125} loading="lazy" decoding="async" className="block w-full" />
+      <img src={src(slug, shot)} alt="" width={1600} height={1000} loading="lazy" decoding="async" className="block w-full" />
     </div>
   );
 }
@@ -66,13 +66,15 @@ export function Showcase({ p }: { p: Project }) {
   const s = p.shots;
   return (
     <div className="grain relative size-full overflow-hidden [container-type:inline-size]" style={{ background: p.color }} role="img" aria-label={`${p.name} screenshots`}>
-      {s.d ? (
+      {s.d && !s.p ? (
+        <Browser slug={p.slug} shot={s.d} url={p.url} className="absolute left-1/2 top-[9cqw] w-[80cqw] -translate-x-1/2" />
+      ) : s.d && s.p ? (
         <>
           <Browser slug={p.slug} shot={s.d} url={p.url} className="absolute left-[6cqw] top-[9cqw] w-[74cqw]" />
           <Phone slug={p.slug} shot={s.p[0]} bar={s.bar} dark={s.dark} lock={s.lock} className="absolute bottom-[-9cqw] right-[7cqw] w-[21cqw]" />
         </>
       ) : (
-        s.p.slice(0, 3).map((k, i) => (
+        (s.p ?? []).slice(0, 3).map((k, i) => (
           <Phone
             key={k} slug={p.slug} shot={k} bar={s.bar} dark={s.dark}
             className="absolute top-1/2 w-[23cqw]"
