@@ -118,6 +118,16 @@ export const projects: Project[] = [
     store: { href: "https://apps.apple.com/app/picture-line-photo-string/id6821508933", label: "Mac App Store" },
   },
   {
+    slug: "afterglow", seoTitle: "Afterglow AOD: bedside and nightstand clock for iPhone and iPad", name: "Afterglow AOD", tagline: "A calm clock on true black for your bedside or desk, on iPhone and iPad.",
+    platforms: ["IPHONE", "IPAD"], stack: ["Swift", "SwiftUI", "StoreKit"], status: "SHIPPED", year: 2026, color: "#DCE8DF",
+    shots: { p: ["p1", "p2", "p3"] },
+    problem: "A phone on its charger spends the night doing nothing, when it could be a clock you can read from across the room.",
+    approach: "Fifteen clock faces drawn for the dark, in portrait and landscape, with a night mode, widgets and StandBy. One Shortcuts automation opens Afterglow each time you connect the charger. It runs as an app, so it is not the system Always-On Display. No ads, no account and no data collection.",
+    outcome: "Live on the App Store for iPhone and iPad with iOS 26 or later. Four faces are free, and Pro unlocks eleven more with a single purchase.",
+    metrics: [{ label: "Clock faces", value: "15" }, { label: "Pro, one time", value: "$1.99" }, { label: "Data collected", value: "None" }],
+    store: { href: "https://apps.apple.com/us/app/afterglow-aod/id6846315777", label: "App Store (iPhone & iPad)" },
+  },
+  {
     slug: "yt-snap", seoTitle: "YT Snap, a free YouTube thumbnail downloader", name: "YT Snap", tagline: "Paste a YouTube link and download its thumbnails in every size.",
     platforms: ["WEB", "CHROME"], stack: ["Next.js", "PWA"], status: "SHIPPED", year: 2025, color: "#C9D0F5",
     url: "yt-snap.kjrlabs.in", shots: { d: "d1", p: ["p1"], bar: "#FBFBFC" },
@@ -142,7 +152,7 @@ export const projects: Project[] = [
 ];
 
 export const stats = [
-  { value: 5, suffix: "", label: "products shipped" }, // ponytail: bump as apps ship
+  { value: 6, suffix: "", label: "products shipped" }, // ponytail: bump as apps ship
   { value: 100, suffix: "%", label: "code ownership handed to clients" },
   { value: 14, suffix: "+", label: "years in quality assurance, so we test everything" },
 ];
