@@ -77,6 +77,7 @@ export type Project = {
   metrics: { label: string; value: string }[];
   next?: string;
   liveUrl?: string;
+  liveLabel?: string; // case page button; default "Open live"
   store?: { href: string; label: string };
   seoTitle: string;
   repoUrl?: string;
@@ -136,6 +137,7 @@ export const projects: Project[] = [
     outcome: "Live on the web and as a Chrome extension. Free, with no sign-up.",
     metrics: [{ label: "Thumbnail sizes", value: "5" }, { label: "Download all as", value: "ZIP" }, { label: "Sign-up", value: "None" }],
     liveUrl: "https://yt-snap.kjrlabs.in",
+    liveLabel: "Download thumbnails",
     store: { href: "https://chromewebstore.google.com/detail/dgkjmjkiobomdkcohebpjhlpobkigcck", label: "Chrome Web Store" },
   },
   {

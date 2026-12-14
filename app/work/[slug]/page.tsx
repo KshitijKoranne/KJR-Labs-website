@@ -32,7 +32,7 @@ export default async function Case({ params }: Props) {
         <h1 className="display mt-6 text-[clamp(3.4rem,13vw,13rem)] font-extrabold" style={{ viewTransitionName: `title-${p.slug}` }}>{p.name}</h1>
         <p className="mt-4 max-w-[40ch] text-xl md:text-2xl">{p.tagline}</p>
         <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-          {p.liveUrl && <a className="u" href={p.liveUrl} target="_blank" rel="noopener">Open live ↗</a>}
+          {p.liveUrl && <a className="u" href={p.liveUrl} target="_blank" rel="noopener">{p.liveLabel ?? "Open live"} ↗</a>}
           {p.store && <a className="u" href={p.store.href} target="_blank" rel="noopener">{p.store.label} ↗</a>}
           {p.repoUrl && <a className="u" href={p.repoUrl} target="_blank" rel="noopener">Source ↗</a>}
         </div>
